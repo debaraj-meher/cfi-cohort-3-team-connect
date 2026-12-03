@@ -23,12 +23,46 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const session = await getCurrentSession();
-  const repo = getRepository();
-  const [stats, teams, approvedStudents] = await Promise.all([
-    repo.getDashboardStats(),
-    repo.listTeams(),
-    repo.listStudents({ onlyDirectoryApproved: true, includeAdmins: false }),
-  ]);
+  let stats = {
+    totalRegisteredStudents: 0,
+    approvedStudents: 0,
+    pendingApprovalStudents: 0,
+    pendingVerificationStudents: 0,
+    rejectedStudents: 0,
+    importedPendingStudents: 0,
+    pendingLeaderApplications: 0,
+    approvedLeadersCount: 0,
+    targetTeamsCount: 40,
+    teamsAtTargetCount: 0,
+    teamsUnderfilledCount: 0,
+    teamsEmptyCount: 40,
+    teamsFullCount: 0,
+    assignedStudentsCount: 0,
+    totalCohortCapacityMin: 320,
+    totalCohortCapacityMax: 400,
+    devInboxCount: 0,
+    importBatchesCount: 0,
+    registrationTrend: [] as Array<{ date: string; count: number }>,
+  };
+  let teams: Awaited<ReturnType<ReturnType<typeof getRepository>["listTeams"]>> = [];
+  let approvedStudents: Awaited<
+    ReturnType<ReturnType<typeof getRepository>["listStudents"]>
+  > = [];
+  let setupError: string | null = null;
+
+  try {
+    const repo = getRepository();
+    [stats, teams, approvedStudents] = await Promise.all([
+      repo.getDashboardStats(),
+      repo.listTeams(),
+      repo.listStudents({ onlyDirectoryApproved: true, includeAdmins: false }),
+    ]);
+  } catch (err) {
+    setupError =
+      err instanceof Error
+        ? err.message
+        : "Database connection failed. Check Supabase environment variables and schema.sql.";
+  }
 
   const featuredStudents = approvedStudents.slice(0, 4);
   const featuredTeams = teams.slice(0, 4);
@@ -38,6 +72,11 @@ export default async function HomePage() {
       <PortalHeader session={session} />
 
       <main className="mx-auto max-w-7xl space-y-10 px-4 py-6 pb-24 sm:px-6 sm:py-10 md:pb-12">
+        {setupError && (
+          <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            <strong>Database Setup Notice:</strong> {setupError}
+          </div>
+        )}
         {/* Hero Section */}
         <section className="relative overflow-hidden rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-600 via-blue-600 to-violet-600 p-6 text-white shadow-md sm:p-10">
           <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-center">

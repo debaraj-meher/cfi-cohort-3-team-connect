@@ -1,5 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { hashPassword, verifyPassword } from "@/lib/auth/session";
@@ -25,16 +26,26 @@ import type {
   TeamWithStats,
 } from "@/types/domain";
 
-const DATA_DIR = path.join(process.cwd(), ".data");
-const DB_PATH = path.join(DATA_DIR, "cohort.db");
+function resolveDataDir(): string {
+  const preferred = path.join(process.cwd(), ".data");
+  try {
+    fs.mkdirSync(preferred, { recursive: true });
+    fs.accessSync(preferred, fs.constants.W_OK);
+    return preferred;
+  } catch {
+    const fallback = path.join(os.tmpdir(), "cfi-cohort-3-data");
+    fs.mkdirSync(fallback, { recursive: true });
+    return fallback;
+  }
+}
 
 let dbInstance: DatabaseSync | null = null;
 let initialized = false;
 
 function getDb(): DatabaseSync {
   if (!dbInstance) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    dbInstance = new DatabaseSync(DB_PATH);
+    const dir = resolveDataDir();
+    dbInstance = new DatabaseSync(path.join(dir, "cohort.db"));
     dbInstance.exec("PRAGMA foreign_keys = ON;");
     dbInstance.exec("PRAGMA journal_mode = WAL;");
   }
