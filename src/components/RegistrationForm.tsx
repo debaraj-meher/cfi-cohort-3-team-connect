@@ -279,7 +279,14 @@ export function RegistrationForm({
               </div>
               <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                 <Link
-                  href={successData.verificationUrl}
+                  href={(() => {
+                    try {
+                      const u = new URL(successData.verificationUrl);
+                      return `${u.pathname}${u.search}`;
+                    } catch {
+                      return successData.verificationUrl;
+                    }
+                  })()}
                   className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
                 >
                   Verify Email Now

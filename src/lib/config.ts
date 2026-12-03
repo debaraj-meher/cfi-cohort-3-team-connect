@@ -34,7 +34,10 @@ export function getEmailDriver(): EmailDriver {
 
 export function getAppUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_APP_URL?.trim();
-  if (explicit) {
+  const isLocalhost =
+    explicit && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(explicit);
+
+  if (explicit && !isLocalhost) {
     return explicit.replace(/\/+$/, "");
   }
 
@@ -46,6 +49,10 @@ export function getAppUrl(): string {
   const vercelUrl = process.env.VERCEL_URL?.trim();
   if (vercelUrl) {
     return `https://${vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+
+  if (explicit) {
+    return explicit.replace(/\/+$/, "");
   }
 
   return "http://localhost:3000";
