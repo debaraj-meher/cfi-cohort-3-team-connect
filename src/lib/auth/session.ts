@@ -103,8 +103,8 @@ export async function getCurrentSession(): Promise<SessionUser | null> {
     if (parsed) return parsed;
   }
 
-  if (getDataDriver() === "supabase") {
-    try {
+  try {
+    if (getDataDriver() === "supabase") {
       const supabase = await createSupabaseServerClient();
       if (!supabase) return null;
       const {
@@ -129,9 +129,9 @@ export async function getCurrentSession(): Promise<SessionUser | null> {
           emailVerified: profile.email_verified,
         };
       }
-    } catch {
-      return null;
     }
+  } catch {
+    return null;
   }
 
   return null;
