@@ -60,8 +60,12 @@ export async function storeStudentPhoto(
   }
 
   const fileName = `${Date.now()}-${randomUUID().slice(0, 10)}.${detected.ext}`;
+  const hasSupabaseStorage = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() &&
+      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+  );
 
-  if (getDataDriver() === "supabase") {
+  if (getDataDriver() === "supabase" || hasSupabaseStorage) {
     const admin = getSupabaseAdminClient();
     const bucket = process.env.SUPABASE_PHOTO_BUCKET?.trim() || "student-photos";
     const objectPath = `profiles/${fileName}`;
@@ -79,6 +83,12 @@ export async function storeStudentPhoto(
 
     const { data: pub } = admin.storage.from(bucket).getPublicUrl(objectPath);
     return pub.publicUrl;
+  }
+
+  if (process.env.VERCEL) {
+    throw new Error(
+      "Supabase Storage is not configured for photo uploads. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel."
+    );
   }
 
   const photosDir = path.join(process.cwd(), ".data", "photos");
