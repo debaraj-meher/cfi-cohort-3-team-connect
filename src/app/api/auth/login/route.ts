@@ -35,6 +35,7 @@ export async function POST(req: Request) {
       id: user.id,
       email: user.email,
       fullName: user.fullName,
+      photoUrl: user.photoUrl,
       role: user.role,
       approvalStatus: user.approvalStatus,
       emailVerified: user.emailVerified,

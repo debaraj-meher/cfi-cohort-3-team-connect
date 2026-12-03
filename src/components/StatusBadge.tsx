@@ -98,6 +98,10 @@ export function SourceBadge({ source }: { source: StudentSource }) {
       label: "PDF Narrative",
       cls: "bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200",
     },
+    text_import: {
+      label: "Pasted Text",
+      cls: "bg-cyan-50 text-cyan-800 border-cyan-200",
+    },
     admin_created: {
       label: "Admin",
       cls: "bg-slate-100 text-slate-700 border-slate-200",
