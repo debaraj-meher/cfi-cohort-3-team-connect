@@ -43,9 +43,11 @@ export function PortalHeader({ session }: { session: SessionUser | null }) {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-violet-600 text-xs font-bold text-white shadow-sm">
-              CFI
-            </div>
+            <img
+              src="/logo.jpg"
+              alt="CFI Cohort 3 Logo"
+              className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-sm"
+            />
             <div>
               <div className="text-sm font-bold tracking-tight text-slate-900">
                 CFI Cohort 3

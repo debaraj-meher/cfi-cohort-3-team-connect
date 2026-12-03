@@ -7,9 +7,11 @@ export function PortalFooter() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-violet-600 text-xs font-bold text-white shadow-xs">
-                CFI
-              </div>
+              <img
+                src="/logo.jpg"
+                alt="CFI Cohort 3 Logo"
+                className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-xs"
+              />
               <div>
                 <div className="text-sm font-bold text-slate-900">
                   CFI Cohort 3

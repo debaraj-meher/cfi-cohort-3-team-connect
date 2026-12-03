@@ -58,9 +58,11 @@ export function AdminShell({
       {/* Mobile Compact Top Bar */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-xs font-bold text-white">
-            CFI
-          </div>
+          <img
+            src="/logo.jpg"
+            alt="CFI Cohort 3 Logo"
+            className="h-8 w-8 shrink-0 rounded-xl object-cover shadow-xs"
+          />
           <div>
             <div className="text-sm font-bold text-slate-900">Admin Console</div>
             <div className="text-[11px] text-slate-500">
@@ -155,9 +157,11 @@ export function AdminShell({
       >
         <div className="flex items-center justify-between border-b border-slate-800 px-4 py-4">
           <Link href="/" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-xs font-bold text-white">
-              CFI
-            </div>
+            <img
+              src="/logo.jpg"
+              alt="CFI Cohort 3 Logo"
+              className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-xs"
+            />
             {!collapsed && (
               <div className="truncate">
                 <div className="text-sm font-bold text-white">Cohort 3</div>
